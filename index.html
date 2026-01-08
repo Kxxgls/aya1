@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البرنامج الدراسي اللطيف</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* لوحة ألوان هيلو كيتي */
+            --primary-color: #d53f8c; /* وردي فوشيا غامق */
+            --secondary-color: #f687b3; /* وردي فاتح */
+            --accent-color: #38b2ac; /* تركواز مشرق (للتباين) */
+            --prayer-color: #805ad5; /* بنفسجي لطيف */
+            --quran-color: #ecc94b; /* ذهبي */
+            
+            /* خلفية منمشة */
+            --bg-color: #fff5f7; 
+            --pattern-color: #fce7f3;
+            
+            --card-bg: #ffffff;
+            --text-main: #532b54; /* لون غامق دافئ بدل الأسود الصريخ */
+            --text-muted: #9f7aea; /* لون رملي وردي */
+            --shadow-sm: 0 4px 6px rgba(213, 63, 140, 0.1);
+            --shadow-md: 0 10px 15px rgba(213, 63, 140, 0.15);
+            --radius: 20px; /* زوايا دائرية أكثر */
+            --heart-char: '♥';
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--pattern-color) 15%, transparent 16%), radial-gradient(var(--pattern-color) 15%, transparent 16%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* تنسيق الرأس */
+        header {
+            background: linear-gradient(135deg, #ed64a6, var(--primary-color));
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem 2rem 1rem;
+            margin-bottom: 1rem;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* زخرفة في الخلفية */
+        header::before {
+            content: var(--heart-char);
+            position: absolute;
+            top: 10px; left: 10px;
+            font-size: 2rem; color: rgba(255,255,255,0.3);
+        }
+        header::after {
+            content: var(--heart-char);
+            position: absolute;
+            bottom: 10px; right: 20px;
+            font-size: 1.5rem; color: rgba(255,255,255,0.3);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* صندوق الآية */
+        .ayah-box {
+            text-align: center;
+            margin: -2rem auto 3rem auto;
+            position: relative;
+            max-width: 650px;
+            background: white;
+            padding: 1.8rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow-md);
+            border: 3px dashed var(--secondary-color);
+            z-index: 10;
+        }
+
+        .ayah-box::before {
+            content: '🌸';
+            font-size: 2rem;
+            position: absolute;
+            top: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            background: white;
+            padding: 0 10px;
+            border-radius: 50%;
+        }
+
+        .ayah-text {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            line-height: 1.8;
+        }
+
+        .ayah-ref {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* العناوين المميزة */
+        .section-divider {
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+            position: relative;
+        }
+
+        .section-divider h2 {
+            background: var(--primary-color);
+            color: white;
+            display: inline-block;
+            padding: 0.6rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+            border: 3px solid white;
+        }
+
+        .section-divider.weekend h2 {
+            background: var(--accent-color);
+        }
+
+        /* الحاوية */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            padding-bottom: 4rem;
+        }
+
+        /* الجدول الزمني */
+        .timeline {
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 6px;
+            background: #fbcfe8;
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.8rem;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease;
+            border-right: 6px solid var(--primary-color);
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: var(--shadow-md);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: -28px;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 5px solid var(--primary-color);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        /* أنواع المهام */
+        .type-prayer { border-right-color: var(--prayer-color); }
+        .type-prayer .timeline-dot { border-color: var(--prayer-color); }
+        .type-prayer .time-badge { background-color: #e9d8fd; color: #553c9a; border: 1px solid #e9d8fd; }
+
+        .type-quran { border-right-color: var(--quran-color); }
+        .type-quran .timeline-dot { border-color: var(--quran-color); }
+        .type-quran .time-badge { background-color: #fefcbf; color: #975a16; border: 1px solid #fefcbf; }
+
+        .type-break { border-right-color: var(--accent-color); }
+        .type-break .timeline-dot { border-color: var(--accent-color); }
+        .type-break .time-badge { background-color: #b2f5ea; color: #2c7a7b; border: 1px solid #b2f5ea; }
+
+        .time-badge {
+            display: inline-block;
+            background-color: #fff5f7;
+            color: var(--primary-color);
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid #fff5f7;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding-bottom: 2rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '🎀';
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* زر الطباعة */
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        .print-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .timeline::before { right: -5px; width: 4px; }
+            .timeline { padding-right: 10px; }
+            .timeline-dot { right: -18px; width: 16px; height: 16px; border-width: 4px; }
+            .timeline-item { padding: 1.2rem; }
+            .ayah-box { margin: -1.5rem 1rem 3rem 1rem; padding: 1.5rem; }
+            .ayah-text { font-size: 1.1rem; }
+        }
+
+        @media print {
+            .print-btn { display: none; }
+            body { background: white; background-image: none; }
+            .timeline-item { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; margin-bottom: 1rem; }
+            header { color: black; background: none; border: 2px solid #000; border-radius: 0; padding: 1rem; margin-bottom: 1rem;}
+            .section-divider h2 { border: 2px solid black; background: white; color: black; box-shadow: none; }
+            .ayah-box { border: 1px dashed black; box-shadow: none; margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📅 البرنامج الدراسي الأسبوعي</h1>
+        <p>أوقات دراسة لطيفة ومنظمة</p>
+    </header>
+
+    <div class="ayah-box">
+        <p class="ayah-text">﴿ وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ ﴾</p>
+        <span class="ayah-ref">سورة العنكبوت - آية ٦٩</span>
+    </div>
+
+    <div class="container">
+
+        <!-- الجدول الأول: أيام الدراسة (الأحد - الخميس) -->
+        <div class="section-divider">
+            <h2>📚 أيام الدراسة (الأحد - الخميس)</h2>
+        </div>
+
+        <section class="timeline">
+            <div class="timeline-item type-prayer">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">🕌 17:00 – 17:30</div>
+                <div class="timeline-content">
+                    <h3><span>🌅</span> بداية ونشاط</h3>
+                    <p>صلاة المغرب + قراءة قرآن (10-15 دقيقة).</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 17:30 – 19:00</div>
+                <div class="timeline-content">
+                    <h3><span>📘</span> الدراسة الأولى</h3>
+                    <p>مادة أساسية / صعبة (تركيز عميق).</p>
+                </div>
+            </div>
+
+            <div class="timeline-item type-break">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 19:00 – 19:45</div>
+                <div class="timeline-content">
+                    <h3><span>🍽️</span> عشاء + راحة</h3>
+                    <p>وجبة خفيفة ووقت للراحة.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item type-prayer">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">🕌 19:45 – 20:00</div>
+                <div class="timeline-content">
+                    <h3><span>🌙</span> صلاة العشاء</h3>
+                    <p>تجديد النية والنشاط.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 20:00 – 21:30</div>
+                <div class="timeline-content">
+                    <h3><span>📗</span> الدراسة الثانية</h3>
+                    <p>حل الواجبات أو مادة أخرى.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item type-break">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 21:30 – 21:40</div>
+                <div class="timeline-content">
+                    <h3><span>☕</span> استراحة قصيرة</h3>
+                    <p>تغيير جو وتحضير للمراجعة.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 21:40 – 22:40</div>
+                <div class="timeline-content">
+                    <h3><span>📙</span> المراجعة والحفظ</h3>
+                    <p>تلخيص ما تم دراسته وحل الأسئلة.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 22:40 – 23:00</div>
+                <div class="timeline-content">
+                    <h3><span>🧠</span> تحضير الغد</h3>
+                    <p>تجهيز الكتب والأدوات ليوم الغد.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- الجدول الثاني: العطلة (الجمعة - السبت) -->
+        <div class="section-divider weekend">
+            <h2>🏖️ جدول العطلة (الجمعة - السبت)</h2>
+        </div>
+
+        <section class="timeline">
+            <div class="timeline-item type-quran">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">🌅 08:00 – 09:00</div>
+                <div class="timeline-content">
+                    <h3><span>🕌</span> صلاة + قرآن (صباحي)</h3>
+                    <p>أوقات مفضلة للحفظ والمراجعة.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 09:00 – 10:30</div>
+                <div class="timeline-content">
+                    <h3><span>💪</span> دراسة مكثفة</h3>
+                    <p>مراجعة المواد الصعبة / المشاريع.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item type-break">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 10:30 – 10:45</div>
+                <div class="timeline-content">
+                    <h3><span>☕</span> استراحة قصيرة</h3>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 10:45 – 12:00</div>
+                <div class="timeline-content">
+                    <h3><span>📝</span> واجبات وتمارين</h3>
+                    <p>إنهاء المهام المتراكمة وحل الواجبات الأسبوعية.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item type-break">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 12:00 – 13:30</div>
+                <div class="timeline-content">
+                    <h3><span>👨‍👩‍👧‍👦</span> وقت عائلي / غداء</h3>
+                    <p>قضاء الوقت مع الأهل أو القيلولة.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item type-prayer">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">🕌 13:30 – 14:30</div>
+                <div class="timeline-content">
+                    <h3><span>☀️</span> صلاة الظهر</h3>
+                    <p>راحة بعد الظهر.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 14:30 – 16:00</div>
+                <div class="timeline-content">
+                    <h3><span>📕</span> ترتيب وملخصات</h3>
+                    <p>تجهيز الملخصات وترتيب الدروس للأسبوع القادم.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time-badge">⏰ 16:00 – 17:00</div>
+                <div class="timeline-content">
+                    <h3><span>🎒</span> تحضير الحقيبة</h3>
+                    <p>التأكد من إنجاز كل شيء لليوم التالي.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>تم تصميم هذا الجدول لمساعدتك على تنظيم وقتك بفعالية</p>
+        <p>&copy; 2026 رحلتك نحو التفوق</p>
+    </footer>
+
+    <button class="print-btn" onclick="window.print()">
+        🎨 طباعة الجداول
+    </button>
+
+</body>
+</html>
